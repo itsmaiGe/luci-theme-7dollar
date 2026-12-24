@@ -427,15 +427,16 @@ table table td,.cbi-value-field table td{border:0}
 .cbi-filebrowser .upload>div>input{width:100%}
 
 /* ============================== modal ============================== */
-#modal_overlay{position:fixed;inset:0;z-index:900;overflow:auto;background:rgba(20,20,19,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity var(--fast) var(--ease),visibility 0s var(--fast)}
+#modal_overlay{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;padding:5vh 16px;overflow:auto;background:rgba(20,20,19,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity var(--fast) var(--ease),visibility 0s var(--fast)}
 body.modal-overlay-active{overflow:hidden;height:100vh}
 body.modal-overlay-active #modal_overlay{opacity:1;visibility:visible;transition:opacity var(--base) var(--ease)}
-.modal{width:92%;max-width:600px;min-width:270px;margin:9vh auto 5vh;padding:26px 28px 22px;background:var(--surface);color:var(--ink);border:1px solid var(--line-soft);border-radius:22px;box-shadow:var(--shadow-pop);transform:translateY(6px);transition:transform var(--fast) var(--ease);line-height:1.6;container:main/inline-size}
+.modal{width:92%;max-width:600px;min-width:270px;flex-shrink:0;margin:auto;padding:26px 28px 22px;background:var(--surface);color:var(--ink);border:1px solid var(--line-soft);border-radius:22px;box-shadow:var(--shadow-pop);transform:translateY(6px);transition:transform var(--fast) var(--ease);line-height:1.6;container:main/inline-size}
 /* the dialog stays in the DOM, so it eases in and out with transitions rather than a one-shot animation */
 body.modal-overlay-active .modal{transform:none;transition-duration:var(--base)}
 .modal>*{margin-bottom:12px;max-width:100%}
 .modal>*:last-child{margin-bottom:0}
 .modal>h4{font:500 22px/1.25 var(--serif);margin:0 0 14px}
+.modal>h4:empty{display:none}
 .modal>pre,.modal>textarea{white-space:pre-wrap;overflow:auto;width:100%;max-height:50vh}
 .modal .button-row,.modal>.right{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:20px}
 .modal .button-row>button:first-of-type{margin-right:auto}
@@ -443,7 +444,8 @@ body.modal-overlay-active .modal{transform:none;transition-duration:var(--base)}
 .modal .cbi-value>.cbi-value-title{flex-basis:160px}
 #modal_overlay>.modal.uci-dialog,#modal_overlay>.modal.cbi-modal{max-width:900px}
 #modal_overlay>.modal.login>button.important{width:100%;min-height:46px;font-size:15px;margin-top:10px}
-.modal.alert-message{color:var(--ink)}
+/* ui.displayStatus() adds .alert-message to .modal; keep modal centering, shape and transitions over the later .alert-message rule */
+.modal.alert-message{color:var(--ink);margin:auto;padding:22px 26px;border-radius:22px;animation:none}
 
 /* uci changes dialog */
 .uci-change-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
@@ -630,7 +632,7 @@ body.modal-overlay-active .modal{transform:none;transition-duration:var(--base)}
 }
 @media (max-width:760px){
   input,select,textarea,.cbi-dropdown:not(.btn):not(.cbi-button)>ul>li{font-size:16px}
-  .modal{margin:4vh auto;padding:22px 18px 18px;border-radius:20px;width:94%}
+  .modal,.modal.alert-message{margin:auto;padding:22px 18px 18px;border-radius:20px;width:100%}
   .modal .button-row>button:first-of-type{margin-right:0}
   .modal .button-row>*{flex:1 1 auto}
 }
